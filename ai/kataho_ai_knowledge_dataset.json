@@ -1,0 +1,1164 @@
+{
+  "dataset_metadata": {
+    "title": "Kataho Website Knowledge Dataset",
+    "version": "1.0.0",
+    "generated_on": "2026-12-02",
+    "language": [
+      "en",
+      "ne"
+    ],
+    "primary_domain": "https://kataho.app/",
+    "purpose": [
+      "Retrieval-augmented generation (RAG)",
+      "Supervised fine-tuning (SFT)",
+      "Question answering",
+      "Product and company knowledge",
+      "Developer API assistance"
+    ],
+    "collection_method": "Publicly accessible pages inspected through the website navigation and page content. This is a structured extraction, not a guaranteed exhaustive crawl of every dynamic page, downloadable document, image, or authenticated area.",
+    "important_training_note": "Treat this as public website information, not as proof of current operational status. Product claims, pricing, statistics, and API behavior should be revalidated against the live source before being used for decisions.",
+    "source_policy": {
+      "source_urls_are_canonical": true,
+      "facts_should_keep_source_url": true,
+      "inferences_are_separated_from_verified_content": true,
+      "do_not_invent_missing_details": true
+    }
+  },
+  "organization": {
+    "name": "Addressgraph Nepal Pvt. Ltd.",
+    "brand": "Kataho",
+    "website": "https://kataho.app/",
+    "established": "17 October 2022",
+    "country": "Nepal",
+    "office_address": "Neel Sarashwoti Marg-699, Lazimpat, Kathmandu-2, Nepal",
+    "phone": "+977-1-4516900",
+    "emails": [
+      "info@kataho.app",
+      "info@ramlaxmangroup.com"
+    ],
+    "sample_kataho_code_displayed_on_site": "09 लक्ष निवास 0222",
+    "mission_summary": "Use technology to solve real social problems, improve how locations are identified and shared, and support communities and public services.",
+    "founding_leadership_named_on_site": [
+      "Ram Prasad Rimal",
+      "Laxman Prasad Rimal",
+      "Bharat Rimal",
+      "Baikuntha Rimal"
+    ],
+    "recognition_listed_on_site": [
+      {
+        "name": "World Summit Awards (WSA)",
+        "result": "Winner 2024",
+        "location": "India"
+      },
+      {
+        "name": "APICTA Awards",
+        "result": "Runner-Up in Two Categories, 2025",
+        "location": "Taiwan"
+      },
+      {
+        "name": "ICT Social Innovations Award",
+        "result": "2025",
+        "location": "Nepal"
+      }
+    ],
+    "company_source": "https://kataho.app/about"
+  },
+  "brand_and_positioning": {
+    "tagline": "पाइला पाइलाको ठेगाना",
+    "english_positioning": "A digital addressing and location technology platform designed to make locations easier to identify, share, verify, and navigate.",
+    "homepage_featured_solutions": [
+      "Kataho Plate Engine",
+      "Emergency Response Console (ERC)",
+      "Unified Address Exchange Protocol (UAEP)"
+    ],
+    "languages_visible_in_website_language_selector": [
+      "English",
+      "Nepali",
+      "Hindi",
+      "Somali",
+      "Swahili",
+      "Sinhala/Tamil",
+      "Portuguese (Brazil)",
+      "Spanish",
+      "Urdu",
+      "Bengali",
+      "Arabic",
+      "Burmese",
+      "Chinese",
+      "Korean",
+      "Japanese"
+    ],
+    "homepage_source": "https://kataho.app/"
+  },
+  "products_and_services": [
+    {
+      "id": "kataho_digital_addressing",
+      "name": "Kataho Digital Addressing System",
+      "category": "Digital addressing and geospatial location identification",
+      "description": "A grid-based digital addressing system intended to give locations, buildings, households, and establishments unique and shareable location identities.",
+      "key_capabilities": [
+        "Unique location codes",
+        "Grid-based addressing",
+        "Location lookup by Kataho code",
+        "QR-code-based address discovery",
+        "Location sharing",
+        "Navigation to a coded location",
+        "Address verification use cases",
+        "Integration with location and mapping applications"
+      ],
+      "problems_addressed": [
+        "Duplicate or similar municipality names",
+        "Inconsistent physical address plate formats",
+        "Difficult-to-pronounce local street names",
+        "Missing street signs",
+        "Difficulty for tourists and visitors to navigate",
+        "Inaccurate reverse geocoding",
+        "Address instability when administrative boundaries change"
+      ],
+      "solution_approach": [
+        "Use a unique code and precise coordinates to distinguish locations",
+        "Use standardized address plates",
+        "Combine native and international code representations",
+        "Provide recognizable physical signs and digital lookup",
+        "Support coordinate and code conversion"
+      ],
+      "use_cases": [
+        "Residential addressing",
+        "Business addressing",
+        "Visitor navigation",
+        "Mail and parcel delivery",
+        "E-commerce checkout",
+        "Courier and logistics",
+        "Ride-hailing",
+        "Utility services",
+        "Government records",
+        "Bank KYC address verification",
+        "Urban planning",
+        "Construction and infrastructure",
+        "Emergency response"
+      ],
+      "offline_claim": "The Plate page states that its offline address system can be used without internet, data, or network. This claim refers to the addressing experience described on that page; do not assume every Kataho feature or API works offline.",
+      "sources": [
+        "https://kataho.app/plate",
+        "https://kataho.app/",
+        "https://kataho.app/plate_addressing_usecases"
+      ]
+    },
+    {
+      "id": "kataho_smart_address_plate",
+      "name": "Kataho Smart Address Plate",
+      "category": "Physical and digital address identity",
+      "description": "A customizable physical address plate associated with a Kataho code and location profile. It can be designed in the app, printed, and installed on a building or structure.",
+      "features": [
+        "Personalized plate design",
+        "QR code and/or grid code access",
+        "Address identification for visitors",
+        "Address sharing and verification",
+        "Materials described include metal, glass, and plastic",
+        "Use on homes, businesses, and other structures"
+      ],
+      "workflow": [
+        "Create or identify a location in the Kataho app",
+        "Create a personalized address plate",
+        "Choose a material and layout",
+        "Print or order the plate",
+        "Install it at the property",
+        "Visitors scan the QR code or enter the Kataho code to find the location"
+      ],
+      "sources": [
+        "https://kataho.app/plate",
+        "https://kataho.app/"
+      ]
+    },
+    {
+      "id": "kataho_tag",
+      "name": "Kataho Tag",
+      "category": "QR-based asset identification and lost-and-found",
+      "description": "A digital identification tag that can be attached to belongings, vehicles, documents, and other assets. A finder scans the tag to initiate contact with the rightful owner without requiring the owner's contact information to be publicly displayed.",
+      "items_and_scenarios": [
+        {
+          "item": "Bags",
+          "scenario": "A finder scans the tag on a misplaced bag and the owner receives an alert."
+        },
+        {
+          "item": "Keys",
+          "scenario": "A finder scans a keychain tag and the owner is notified."
+        },
+        {
+          "item": "Electronics",
+          "scenario": "A tag on a laptop, tablet, or headphones helps a finder contact the owner."
+        },
+        {
+          "item": "Wallets and purses",
+          "scenario": "A finder scans the tag and the owner receives an alert; a reward may be offered."
+        },
+        {
+          "item": "Luggage",
+          "scenario": "A finder can scan the tag on travel luggage and notify the owner."
+        },
+        {
+          "item": "Vehicles",
+          "scenario": "A person can scan a vehicle tag to notify the owner about a parking obstruction or incident."
+        },
+        {
+          "item": "Certificates, NID, and passports",
+          "scenario": "A finder can scan a tag attached to important documents to contact the owner."
+        }
+      ],
+      "benefits": [
+        "Improves the chance of recovering lost property",
+        "Provides a contact path between finder and owner",
+        "Avoids exposing personal contact details publicly",
+        "Can support notifications through messaging or email as described by the website"
+      ],
+      "sources": [
+        "https://kataho.app/katahotag",
+        "https://kataho.app/kataho_tag_usecases",
+        "https://kataho.app/"
+      ]
+    },
+    {
+      "id": "community_siren",
+      "name": "Kataho Community Siren",
+      "category": "Community emergency alert and safety system",
+      "description": "A wireless community-level alert system designed to notify neighbors and support coordinated assistance during emergencies.",
+      "emergency_scenarios": [
+        "Theft",
+        "Looting",
+        "Fire",
+        "Accidents",
+        "Domestic violence",
+        "Suspicious activity",
+        "Other urgent community safety situations"
+      ],
+      "deployment_model_described": [
+        "Form community groups of approximately 20–30 houses",
+        "Register house numbers, names, and contact details",
+        "Appoint a community contact person or chairperson",
+        "Allow members to activate the siren from a mobile device",
+        "Notify members through app notifications and SMS/call alerts",
+        "Inform police or relevant authorities when needed"
+      ],
+      "features_described": [
+        "Wireless system",
+        "Community-level siren activation",
+        "App notifications",
+        "SMS and call alerts",
+        "Neighbor-to-neighbor support",
+        "Coordination with police or relevant authorities"
+      ],
+      "benefits": [
+        "Neighbors can provide initial assistance before official responders arrive",
+        "Faster community-wide awareness",
+        "Stronger local cooperation and mutual support",
+        "Improved community preparedness"
+      ],
+      "website_claims_requiring_revalidation": [
+        "The page describes the system as Nepal's first patented wireless community-level security system.",
+        "The page displays claims of over 100,000 users and over 20 years of successful experience. These are website claims and should be date-checked before training or publication."
+      ],
+      "sources": [
+        "https://kataho.app/communitysiren",
+        "https://kataho.app/community_siren_usecases"
+      ]
+    },
+    {
+      "id": "emergency_response_center",
+      "name": "Kataho Emergency Response Center (ERC)",
+      "category": "Emergency operations and incident coordination",
+      "description": "A digital emergency reporting and coordination capability connected with a Local Emergency Operations Center (LEOC). Residents or visitors can send an SOS with location and contact details; they can also report local problems using voice, text, or photos.",
+      "sos_workflow": [
+        "Open the Kataho application",
+        "Press the SOS button",
+        "The app captures the user's location and relevant profile contact details",
+        "The emergency type and available information are sent to the local emergency response team",
+        "The receiving team can coordinate an appropriate response"
+      ],
+      "reporting_inputs": [
+        "Voice",
+        "Text",
+        "Photo",
+        "Location"
+      ],
+      "incident_categories_and_use_cases": [
+        "Road accidents",
+        "Infrastructure damage",
+        "Floods and landslides",
+        "Crime or suspicious activities",
+        "Public health emergencies",
+        "Community feedback and suggestions",
+        "Disaster response coordination"
+      ],
+      "intended_benefits": [
+        "Faster notification of response teams",
+        "More precise incident location information",
+        "Improved coordination between citizens and local authorities",
+        "Support for emergency response and public safety"
+      ],
+      "important_safety_note": "An AI assistant must not imply that it can dispatch emergency services itself. It should direct users to use the official SOS feature and contact local emergency services when immediate danger exists.",
+      "sources": [
+        "https://kataho.app/erc",
+        "https://kataho.app/erc_usecases",
+        "https://kataho.app/"
+      ]
+    },
+    {
+      "id": "citizens_eye",
+      "name": "Citizen's Eye",
+      "category": "Citizen issue reporting and civic participation",
+      "description": "A citizen-driven reporting service that allows people to submit local urban and rural issues to relevant authorities, helping local bodies monitor problems and prioritize responses.",
+      "reportable_issue_types": [
+        "Air quality alert",
+        "Public gathering permits",
+        "Lost and found",
+        "Road accident",
+        "Water supply issue",
+        "Electricity outage",
+        "Noise complaint",
+        "Public health hazard",
+        "Loose animal",
+        "Pollution report",
+        "Youth sports events",
+        "Senior citizen assistance",
+        "Trash and waste",
+        "Sewage",
+        "No parking",
+        "Road construction",
+        "Potholes",
+        "Damaged roads",
+        "Fallen poles",
+        "Drainage problems",
+        "Trees interfering with power lines"
+      ],
+      "submission_methods": [
+        "Text description",
+        "Photo",
+        "Video",
+        "Audio or voice explanation",
+        "Available location information"
+      ],
+      "processing_approach_described": [
+        "A citizen submits a report",
+        "The report is categorized by issue type and urgency",
+        "The system directs the report to the relevant local body or authority",
+        "The authority can review and take action"
+      ],
+      "problems_addressed": [
+        "Neglected local issues",
+        "Limited government monitoring capacity",
+        "Centralized reporting systems that may be slow or overloaded",
+        "High cost of sensor-based monitoring alternatives"
+      ],
+      "sources": [
+        "https://kataho.app/citizen_eye",
+        "https://kataho.app/",
+        "https://kataho.app/erc_usecases"
+      ]
+    },
+    {
+      "id": "unified_address_exchange_protocol",
+      "name": "Unified Address Exchange Protocol (UAEP)",
+      "category": "Address interoperability",
+      "description": "A protocol concept described on the homepage that allows a sender to provide an address in their own language or code while the receiver gets it in a format they understand.",
+      "stated_concepts": [
+        "Sender-native input",
+        "Protocol-level normalization",
+        "Receiver-native output"
+      ],
+      "source": "https://kataho.app/"
+    },
+    {
+      "id": "government_integration_services",
+      "name": "Government Integration Services",
+      "category": "Government and geospatial data integration",
+      "services_described": [
+        {
+          "name": "Zipcode Converter Service",
+          "description": "Bidirectional conversion between geographic coordinates and postal ZIP codes across Nepal, intended for address validation, location services, postal operations, e-commerce, delivery, and government applications."
+        },
+        {
+          "name": "Municipality Boundaries Service",
+          "description": "Geographic boundary information for metropolitan cities, sub-metropolitan cities, municipalities, and rural municipalities, including GeoJSON data for local government units."
+        }
+      ],
+      "source": "https://kataho.app/government-integration"
+    }
+  ],
+  "use_cases_by_sector": [
+    {
+      "sector": "Households and property owners",
+      "needs": [
+        "Unique property address",
+        "Visitor navigation",
+        "Delivery access",
+        "Digital ringing or visitor notification",
+        "Address verification"
+      ],
+      "kataho_solutions": [
+        "Digital Addressing",
+        "Smart Address Plate",
+        "Kataho Tag",
+        "Community Siren"
+      ],
+      "source": "https://kataho.app/plate_addressing_usecases"
+    },
+    {
+      "sector": "Tenants",
+      "needs": [
+        "Clear property identification",
+        "Lost-item recovery",
+        "Visitor access"
+      ],
+      "kataho_solutions": [
+        "Smart Address Plate",
+        "Kataho Tag"
+      ],
+      "source": "https://kataho.app/plate"
+    },
+    {
+      "sector": "Banks and financial institutions",
+      "needs": [
+        "Accurate customer address",
+        "KYC address verification",
+        "Reusable location reference"
+      ],
+      "kataho_solutions": [
+        "Kataho code and address verification"
+      ],
+      "source": "https://kataho.app/plate"
+    },
+    {
+      "sector": "Ride-sharing companies",
+      "needs": [
+        "Precise pickup and drop-off locations",
+        "Reduced ambiguity in directions"
+      ],
+      "kataho_solutions": [
+        "Kataho Digital Addressing",
+        "Location APIs"
+      ],
+      "source": "https://kataho.app/plate_addressing_usecases"
+    },
+    {
+      "sector": "Delivery, courier, e-commerce, and logistics",
+      "needs": [
+        "Precise delivery addresses",
+        "Fewer failed deliveries",
+        "Address verification"
+      ],
+      "kataho_solutions": [
+        "Kataho codes",
+        "QR address plates",
+        "Location APIs"
+      ],
+      "source": "https://kataho.app/"
+    },
+    {
+      "sector": "Telecommunications and ISPs",
+      "needs": [
+        "Reliable customer and infrastructure location references"
+      ],
+      "kataho_solutions": [
+        "Digital addressing and geospatial APIs"
+      ],
+      "source": "https://kataho.app/plate_addressing_usecases"
+    },
+    {
+      "sector": "Utilities (water and electricity)",
+      "needs": [
+        "Locate service addresses",
+        "Report outages or leaks",
+        "Identify infrastructure"
+      ],
+      "kataho_solutions": [
+        "Digital addressing",
+        "Citizen's Eye",
+        "Location APIs"
+      ],
+      "source": "https://kataho.app/"
+    },
+    {
+      "sector": "Police and security forces",
+      "needs": [
+        "Locate incidents",
+        "Coordinate response",
+        "Identify exact locations"
+      ],
+      "kataho_solutions": [
+        "ERC",
+        "Community Siren",
+        "Digital addressing"
+      ],
+      "source": "https://kataho.app/erc_usecases"
+    },
+    {
+      "sector": "Municipalities and ward offices",
+      "needs": [
+        "Address verification",
+        "Citizen issue reports",
+        "Targeted announcements",
+        "Service delivery",
+        "Geographic boundaries"
+      ],
+      "kataho_solutions": [
+        "Citizen's Eye",
+        "Community Siren",
+        "Municipality Boundaries Service",
+        "Digital Addressing"
+      ],
+      "source": "https://kataho.app/community_siren_usecases"
+    },
+    {
+      "sector": "Hydropower projects",
+      "needs": [
+        "Asset management",
+        "Site navigation",
+        "Downstream emergency warnings"
+      ],
+      "kataho_solutions": [
+        "Community Siren use cases",
+        "Digital addressing"
+      ],
+      "source": "https://kataho.app/community_siren_usecases"
+    },
+    {
+      "sector": "Urban planning and construction",
+      "needs": [
+        "Stable location references",
+        "Municipal boundary data",
+        "Infrastructure reporting"
+      ],
+      "kataho_solutions": [
+        "Digital addressing",
+        "Municipality Boundaries Service",
+        "Citizen's Eye"
+      ],
+      "source": "https://kataho.app/government-integration"
+    }
+  ],
+  "developer_platform": {
+    "documentation_title": "Kataho Location APIs",
+    "api_version": "1.0",
+    "base_url": "https://kataho.app",
+    "api_documentation_url": "https://kataho.app/developer-apis",
+    "authentication": {
+      "methods_described": [
+        "X-API-Key request header",
+        "access_token query parameter"
+      ],
+      "credential_rule": "API credentials are private. Never include real keys or tokens in training data."
+    },
+    "general_response_shape": {
+      "success": "boolean",
+      "message": "string",
+      "data": "object"
+    },
+    "general_behavior": [
+      "Conversion endpoints use HTTP GET.",
+      "Responses are JSON.",
+      "A successful response uses success=true and returns the converted value in data.",
+      "The documentation describes 12 conversion endpoints across four location formats."
+    ],
+    "formats": [
+      "Latitude/longitude",
+      "Kataho code",
+      "Plus Code (Open Location Code)",
+      "KID (Kataho ID)"
+    ],
+    "endpoint_catalog": [
+      {
+        "name": "Latitude/longitude to Kataho code",
+        "method": "GET",
+        "path": "/api/developers/convert/latlong-to-katahocode",
+        "parameters": [
+          "latitude",
+          "longitude",
+          "access_token"
+        ],
+        "output": [
+          "data.kataho_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Kataho code to latitude/longitude",
+        "method": "GET",
+        "path": "/api/developers/convert/katahocode-to-latlong",
+        "parameters": [
+          "kataho_code",
+          "access_token"
+        ],
+        "output": [
+          "data.latitude",
+          "data.longitude"
+        ],
+        "notes": "URL-encode Devanagari characters in the code.",
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Kataho code to KID",
+        "method": "GET",
+        "path": "/api/developers/convert/katahocode-to-kid",
+        "parameters": [
+          "kataho_code",
+          "access_token"
+        ],
+        "output": [
+          "data.kid"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Latitude/longitude to KID",
+        "method": "GET",
+        "path": "/api/developers/convert/latlong-to-kid",
+        "parameters": [
+          "latitude",
+          "longitude",
+          "access_token"
+        ],
+        "output": [
+          "data.kid"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Kataho code to Plus Code",
+        "method": "GET",
+        "path": "/api/developers/convert/katahocode-to-pluscode",
+        "parameters": [
+          "kataho_code",
+          "access_token"
+        ],
+        "output": [
+          "data.plus_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Plus Code to Kataho code",
+        "method": "GET",
+        "path": "/api/developers/convert/pluscode-to-katahocode",
+        "parameters": [
+          "plus_code",
+          "access_token"
+        ],
+        "output": [
+          "data.kataho_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Latitude/longitude to Plus Code",
+        "method": "GET",
+        "path": "/api/developers/convert/latlong-to-pluscode",
+        "parameters": [
+          "latitude",
+          "longitude",
+          "access_token"
+        ],
+        "output": [
+          "data.plus_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Plus Code to latitude/longitude",
+        "method": "GET",
+        "path": "/api/developers/convert/pluscode-to-latlong",
+        "parameters": [
+          "plus_code",
+          "access_token"
+        ],
+        "output": [
+          "data.latitude",
+          "data.longitude"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "Plus Code to KID",
+        "method": "GET",
+        "path": "/api/developers/convert/pluscode-to-kid",
+        "parameters": [
+          "plus_code",
+          "access_token"
+        ],
+        "output": [
+          "data.kid"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "KID to Plus Code",
+        "method": "GET",
+        "path": "/api/developers/convert/kid-to-pluscode",
+        "parameters": [
+          "kid",
+          "access_token"
+        ],
+        "output": [
+          "data.plus_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "KID to Kataho code",
+        "method": "GET",
+        "path": "/api/developers/convert/kid-to-katahocode",
+        "parameters": [
+          "kid",
+          "access_token"
+        ],
+        "output": [
+          "data.kataho_code"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      },
+      {
+        "name": "KID to latitude/longitude",
+        "method": "GET",
+        "path": "/api/developers/convert/kid-to-latlong",
+        "parameters": [
+          "kid",
+          "access_token"
+        ],
+        "output": [
+          "data.latitude",
+          "data.longitude"
+        ],
+        "source": "https://kataho.app/developer-apis"
+      }
+    ],
+    "map_integration": {
+      "method": "GET",
+      "url_pattern": "https://kataho.app/api/third-party/map-api?api_key=YOUR_API_KEY",
+      "description": "Embeds the interactive Kataho location map in another application.",
+      "requirement": "Active subscription and API key",
+      "source": "https://kataho.app/developer-apis"
+    },
+    "example_values_from_documentation": {
+      "latitude": 27.706631,
+      "longitude": 85.338535,
+      "kataho_code": "०९ लक्ष कण्ठ ३३३४",
+      "plus_code": "7MV7P84Q+MC3",
+      "kid": "09-294-045-3334",
+      "warning": "These are documentation examples and must not be treated as a user's private address or as a guaranteed permanent conversion."
+    },
+    "developer_quick_start": [
+      "Subscribe to a plan and obtain an API key from the developer dashboard.",
+      "Send the API key using the X-API-Key header or access_token query parameter.",
+      "Parse the JSON response and check success=true before consuming data."
+    ]
+  },
+  "api_pricing_as_displayed": {
+    "source": "https://kataho.app/plans-and-pricing",
+    "currency": "NPR",
+    "billing_period_displayed": "Monthly",
+    "plans": [
+      {
+        "name": "Seed",
+        "price_npr_per_month": 0.0,
+        "features": [
+          "AutoSuggest (10 requests/second)",
+          "1,000 conversions/month",
+          "Demo APIs",
+          "Basic documentation support"
+        ]
+      },
+      {
+        "name": "Leaf",
+        "price_npr_per_month": 700.7,
+        "features": [
+          "All Seed features",
+          "Map grid",
+          "Coordinate conversion",
+          "Standard API documentation and community support",
+          "10,000 conversions/month"
+        ]
+      },
+      {
+        "name": "Tree",
+        "price_npr_per_month": 2808.4,
+        "features": [
+          "50,000 conversions/month",
+          "Developer support",
+          "Priority email support",
+          "Usage analytics dashboard"
+        ],
+        "website_badge": "Most Popular"
+      },
+      {
+        "name": "Forest",
+        "price_npr_per_month": 22465.8,
+        "features": [
+          "All Tree features",
+          "500,000 conversions/month",
+          "24/7 phone support",
+          "SLA-backed uptime guarantee",
+          "Enhanced security and monitoring"
+        ]
+      },
+      {
+        "name": "Everest",
+        "price": "Negotiation",
+        "features": [
+          "All Forest features",
+          "Custom high-volume conversions",
+          "Custom invoicing and billing",
+          "Dedicated account manager",
+          "Security and compliance reporting",
+          "Tailored onboarding and integration support"
+        ]
+      }
+    ],
+    "caveat": "Prices and plan features are transcribed from the public page and may change. Confirm directly with Kataho before purchase."
+  },
+  "resources_and_navigation": [
+    {
+      "name": "Home",
+      "url": "https://kataho.app/"
+    },
+    {
+      "name": "Plate & Addressing",
+      "url": "https://kataho.app/plate"
+    },
+    {
+      "name": "Kataho Tag",
+      "url": "https://kataho.app/katahotag"
+    },
+    {
+      "name": "Community Siren",
+      "url": "https://kataho.app/communitysiren"
+    },
+    {
+      "name": "Emergency Response Center",
+      "url": "https://kataho.app/erc"
+    },
+    {
+      "name": "Citizen's Eye",
+      "url": "https://kataho.app/citizen_eye"
+    },
+    {
+      "name": "About",
+      "url": "https://kataho.app/about"
+    },
+    {
+      "name": "Plate and Addressing Use Cases",
+      "url": "https://kataho.app/plate_addressing_usecases"
+    },
+    {
+      "name": "Kataho Tag Use Cases",
+      "url": "https://kataho.app/kataho_tag_usecases"
+    },
+    {
+      "name": "Community Siren Use Cases",
+      "url": "https://kataho.app/community_siren_usecases"
+    },
+    {
+      "name": "ERC Use Cases",
+      "url": "https://kataho.app/erc_usecases"
+    },
+    {
+      "name": "Tutorials",
+      "url": "https://kataho.app/resources/tutorial"
+    },
+    {
+      "name": "Developer API Documentation",
+      "url": "https://kataho.app/developer-apis"
+    },
+    {
+      "name": "Government Integration",
+      "url": "https://kataho.app/government-integration"
+    },
+    {
+      "name": "User Manual",
+      "url": "https://kataho.app/user-manual"
+    },
+    {
+      "name": "Ward Selection Guidelines",
+      "url": "https://kataho.app/woda-selection-guidelines"
+    },
+    {
+      "name": "Plans and Pricing",
+      "url": "https://kataho.app/plans-and-pricing"
+    },
+    {
+      "name": "Blogs",
+      "url": "https://kataho.app/blog/category/1"
+    },
+    {
+      "name": "SDG Impact",
+      "url": "https://kataho.app/sdg-goals"
+    }
+  ],
+  "published_blog_index": [
+    {
+      "title": "Revolutionizing Addressing: How Kataho is Changing the Way We Navigate Nepal",
+      "date": "2025-01-26",
+      "url": "https://kataho.app/blog/category/1"
+    },
+    {
+      "title": "Referal and Earn oppertunity",
+      "date": "2024-08-20",
+      "url": "https://kataho.app/blog/category/1"
+    },
+    {
+      "title": "Enhancing Safety on the Go: The Power of Kataho's Emergency SOS Function",
+      "date": "2024-04-11",
+      "url": "https://kataho.app/blog/category/1"
+    },
+    {
+      "title": "Kataho: Revolutionizing Addressing Systems for Everyone",
+      "date": "2024-03-31",
+      "url": "https://kataho.app/blog/category/1"
+    }
+  ],
+  "homepage_client_examples": [
+    "Kanakai Municipality",
+    "BhimsenThapa Rural Municipality",
+    "Raskot Rural Municipality",
+    "Saani Triveni Rural Municipality",
+    "Bhandari Tol Sudhar Samitee",
+    "Rara Upabhokta Samiti",
+    "Gurung Colony",
+    "Kanchan Awaas"
+  ],
+  "homepage_testimonial_summaries": [
+    {
+      "organization": "Kanakai Municipality",
+      "summary": "Praises precise addressing and improved identification in remote areas."
+    },
+    {
+      "organization": "BhimsenThapa Rural Municipality",
+      "summary": "Highlights navigation to places even without physical address plates."
+    },
+    {
+      "organization": "Raskot Rural Municipality",
+      "summary": "Describes the system as precise and user-friendly for municipal address management."
+    },
+    {
+      "organization": "Saani Triveni Rural Municipality",
+      "summary": "Highlights usefulness across urban neighborhoods and hard-to-reach forest areas."
+    },
+    {
+      "organization": "Bhandari Tol Sudhar Samitee",
+      "summary": "Highlights grid-based accuracy for household identification."
+    },
+    {
+      "organization": "Rara Upabhokta Samiti",
+      "summary": "Highlights helping visitors find local assistance and guidance."
+    },
+    {
+      "organization": "Gurung Colony",
+      "summary": "Highlights addressing properties without physical plates."
+    },
+    {
+      "organization": "Kanchan Awaas",
+      "summary": "Highlights precise and reliable community addressing."
+    }
+  ],
+  "website_faq": [
+    {
+      "question": "What is KATAHO Digital Addressing System?",
+      "answer": "KATAHO is a modern digital addressing system that provides a unique, precise, and easy-to-remember digital identity to every location, building, household, and establishment. It helps people, businesses, government agencies, and service providers identify, share, locate, and navigate to places accurately.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "How can I find a location using KATAHO?",
+      "answer": "Enter the KATAHO code or scan the QR code on a KATAHO Smart Address Plate. The platform identifies the corresponding location and provides navigation assistance.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "What is Kataho ERC?",
+      "answer": "Kataho ERC lets users send an instant SOS from the Kataho app. The user's location, contact details, and emergency type are sent to the Local Emergency Operations Center so help can be coordinated.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "How do I send an SOS?",
+      "answer": "Open the Kataho app and press the SOS button. The app captures the location and sends it with profile contact details and the emergency type to the nearest emergency response team.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "What types of issues can I report through Citizen's Eye?",
+      "answer": "Examples include potholes, damaged roads, fallen poles, water interruptions, electricity outages, noise complaints, pollution, waste disposal, drainage problems, public health hazards, road accidents, and other community concerns.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "How can I submit a report through Citizen's Eye?",
+      "answer": "Open the Kataho application, access Citizen's Eye, describe the issue, optionally capture a photo or video or record an audio explanation, and submit it with available location information.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "What is Kataho Tag?",
+      "answer": "Kataho Tag is a smart digital identification tag that can be attached to belongings, vehicles, and other assets. Scanning the tag allows a finder to identify the item and contact its rightful owner.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "Why should I use Kataho Tag?",
+      "answer": "It helps protect and identify belongings. If an item is lost or found, a finder can scan the tag and contact the rightful owner without needing publicly displayed personal contact information.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "Can KATAHO be used for e-commerce and delivery services?",
+      "answer": "Yes. KATAHO can support address collection and verification for e-commerce, courier, food delivery, logistics, and ride-hailing applications by allowing customers to share a precise digital address.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "Can Kataho Tag be used for government and institutional assets?",
+      "answer": "Yes. Government offices, schools, hospitals, companies, and institutions can attach tags to computers, tables, chairs, cabinets, machinery, and other assets for digital identification and asset management.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "What should neighbors do when the siren is activated?",
+      "answer": "Communities should establish mutual assistance rules and emergency procedures in advance. When an alert occurs, members can reach the location and provide appropriate assistance, and should notify police, fire, ambulance, or other relevant services when necessary.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "Can Kataho Community Siren support community security patrols?",
+      "answer": "Yes. Patrol members can use the system to alert other members about unusual activity or security threats, supporting information sharing and coordinated response.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "Can I report an issue without triggering a full SOS?",
+      "answer": "Yes. Users can report issues using voice, text, or photo through the local emergency response pipeline without sending a full SOS alert.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "What is the main objective of Kataho Community Siren?",
+      "answer": "Its objective is to help ensure that individuals and households do not face emergencies alone by enabling timely alerts, coordinated assistance, and community support.",
+      "source": "https://kataho.app/"
+    },
+    {
+      "question": "How far can the siren be heard?",
+      "answer": "Coverage depends on siren capacity, installation location, geography, surrounding buildings, and environmental conditions. The siren model should be selected according to the area's size and needs.",
+      "source": "https://kataho.app/"
+    }
+  ],
+  "training_qa_examples": [
+    {
+      "instruction": "What is Kataho?",
+      "input": "",
+      "output": "Kataho is a digital addressing and location technology platform from Addressgraph Nepal Pvt. Ltd. It helps people identify, share, verify, and navigate to locations using unique grid-based address codes, QR-enabled plates, and related location services."
+    },
+    {
+      "instruction": "How do I find a place with a Kataho code?",
+      "input": "",
+      "output": "Enter the Kataho code in the Kataho platform or scan the QR code on a Kataho Smart Address Plate. The system identifies the associated location and can provide navigation assistance."
+    },
+    {
+      "instruction": "What is the difference between a Kataho address plate and a Kataho Tag?",
+      "input": "",
+      "output": "A Kataho address plate identifies a property or location and helps visitors navigate to it. A Kataho Tag identifies an item or asset so a finder can contact its rightful owner if it is lost."
+    },
+    {
+      "instruction": "What does Citizen's Eye do?",
+      "input": "",
+      "output": "Citizen's Eye lets citizens report local issues such as road damage, water supply problems, electricity outages, waste, pollution, public health hazards, and accidents. Reports can include descriptions, photos, videos, audio, and location information and are directed to relevant authorities."
+    },
+    {
+      "instruction": "How does the Community Siren work?",
+      "input": "",
+      "output": "A community registers participating households and contact details, appoints a contact person, and enables members to activate an alert from a mobile device. Members receive app notifications and SMS or call alerts, and relevant authorities can be informed."
+    },
+    {
+      "instruction": "What is the purpose of ERC?",
+      "input": "",
+      "output": "The Emergency Response Center supports SOS alerts and incident reporting. Users can send location and contact details with an emergency type, while citizens can also submit voice, text, or photo reports for local response coordination."
+    },
+    {
+      "instruction": "Can Kataho help delivery companies?",
+      "input": "",
+      "output": "Yes. Kataho codes and QR-enabled address plates can provide precise, shareable destination references for courier, food delivery, e-commerce, logistics, and ride-hailing services."
+    },
+    {
+      "instruction": "What location formats are supported by the Kataho developer APIs?",
+      "input": "",
+      "output": "The API documentation describes conversions among latitude/longitude coordinates, Kataho codes, Plus Codes (Open Location Code), and KIDs (Kataho IDs)."
+    },
+    {
+      "instruction": "How does API authentication work?",
+      "input": "",
+      "output": "The documentation describes sending an API key through the X-API-Key header or using an access_token query parameter. Developers should keep credentials secret and obtain their own key from the developer dashboard."
+    },
+    {
+      "instruction": "Does Kataho work offline?",
+      "input": "",
+      "output": "The Plate page describes an offline address system that can be used without internet, mobile data, or network connectivity. Do not assume that all app features, online services, or developer APIs work offline."
+    },
+    {
+      "instruction": "What should I do if there is an immediate emergency?",
+      "input": "",
+      "output": "Use the official SOS feature in the Kataho app if available, and contact the appropriate local emergency service immediately. Do not rely on an AI assistant as an emergency dispatcher."
+    }
+  ],
+  "terminology": [
+    {
+      "term": "Kataho code",
+      "definition": "A human-readable location code used by the Kataho addressing system to identify a place."
+    },
+    {
+      "term": "KID",
+      "definition": "Kataho ID; a location identifier that the developer documentation can convert to or from Kataho codes, Plus Codes, and coordinates."
+    },
+    {
+      "term": "Plus Code",
+      "definition": "A location code based on Open Location Code (OLC), supported as one of the formats in the Kataho conversion API."
+    },
+    {
+      "term": "Grid-based addressing",
+      "definition": "A method of representing locations through a grid and associated codes."
+    },
+    {
+      "term": "Smart Address Plate",
+      "definition": "A physical plate linked to a digital address and location identity."
+    },
+    {
+      "term": "Kataho Tag",
+      "definition": "A tag used to identify belongings or assets and facilitate owner contact when an item is found."
+    },
+    {
+      "term": "Community Siren",
+      "definition": "A community-level alert system for notifying members about urgent situations."
+    },
+    {
+      "term": "ERC",
+      "definition": "Emergency Response Center; a service for SOS and incident reporting coordination."
+    },
+    {
+      "term": "LEOC",
+      "definition": "Local Emergency Operations Center, referenced as a receiving and coordinating point for emergency information."
+    },
+    {
+      "term": "Citizen's Eye",
+      "definition": "A citizen reporting service for local issues and community concerns."
+    },
+    {
+      "term": "UAEP",
+      "definition": "Unified Address Exchange Protocol; a homepage-described concept for exchanging addresses across language or code formats."
+    },
+    {
+      "term": "Reverse geocoding",
+      "definition": "Converting geographic coordinates into a human-readable address or location description."
+    }
+  ],
+  "known_limitations_and_verification_gaps": [
+    "The website navigation includes pages for clients, partners, testimonials, media, privacy policy, terms and conditions, tutorials, and SDG impact; not all underlying content is fully represented in this first dataset.",
+    "The public blog index is included, but full article bodies are not yet extracted.",
+    "The user manual contains expandable sections and linked PDF/embedded resources that require separate extraction for complete coverage.",
+    "The developer API documentation contains detailed endpoint schemas, errors, rate limits, and key terms; this dataset captures the visible endpoint catalog and selected examples but is not a complete API reference.",
+    "Some pages contain marketing statistics and product claims that should be verified with the company before being treated as current facts.",
+    "Dynamic content, authenticated user content, app-only functionality, and private APIs are not included.",
+    "No real user personal data, API credentials, or private account data should be added to this dataset."
+  ],
+  "recommended_dataset_expansion": [
+    "Extract every full blog article as a separate source document.",
+    "Download and parse every public PDF linked from the user manual and ward selection guidelines.",
+    "Extract all 12 API endpoint schemas, error codes, rate limits, and key terms into structured records.",
+    "Capture privacy policy and terms and conditions as legal reference documents.",
+    "Extract client, partner, testimonial, media, and SDG impact pages.",
+    "Create a Nepali-English terminology dictionary and bilingual question-answer pairs.",
+    "Generate paraphrased question variations only after preserving a clean canonical answer set.",
+    "Keep source URL, retrieval date, page title, and extraction status on every chunk."
+  ]
+}

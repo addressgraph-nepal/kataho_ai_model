@@ -9,7 +9,10 @@ for _f in sorted(glob.glob(sys.argv[1] + "/extra/faq_*.py")):
     FAQ = FAQ + list(_m.FAQ_EXTRA)
 
 ROUTES_JSON, OUT_DIR = sys.argv[2], sys.argv[3]
-TARGET = 2000
+# One lakh (100,000) balanced examples is the default training export size.
+# Keep this as a constant so smaller smoke-test exports can still be made by
+# changing one value when needed.
+TARGET = 100000
 rng = random.Random(42)
 data = json.load(open(ROUTES_JSON))
 routes = data["routes"]
@@ -220,22 +223,58 @@ for q, rt in AMB:
     add(q, "en", "navigation", "navigate_confirm", rt, f"के तपाईं {ROUTE_BY[rt]['name_ne']} मा जान चाहनुहुन्छ?",
         json.dumps({"type": "confirm_navigate", "route": rt}))
 
-# ───────────── 6. Top up to TARGET with more navigation phrasings ─────────────
-EXTRA_EN = ["could you open {a} for me", "i'd like to open {a}", "take me straight to {a}", "go back to {a}", "switch to {a}",
-            "let me see {a}", "where can i find {a}", "open up {a}", "pull up {a}", "display {a}"]
-EXTRA_ROM = ["{a} ali kholdinus na", "{a} tira lagideu", "{a} wala page khol", "{a} chahiyo", "{a} ma janu cha", "ekchin {a} khol"]
+# ───────────── 6. Top up to TARGET with varied navigation phrasings ─────────────
+# The original generator had only a few dozen extra templates and therefore
+# could never reach a large export. These are composable, natural requests;
+# they vary wording without changing the route label or inventing answers.
+EN_ACTIONS = [
+    "open {a}", "show {a}", "display {a}", "bring up {a}", "launch {a}",
+    "take me to {a}", "navigate to {a}", "go to {a}", "let me see {a}",
+    "help me find {a}", "i want to see {a}", "i need to visit {a}",
+    "i would like to open {a}", "can i see {a}", "where can i find {a}",
+    "please take me to {a}", "please show me {a}", "could you open {a}",
+    "could you show {a}", "would you open {a}", "get me to {a}",
+    "switch to {a}", "go back to {a}", "find the {a} page", "open the {a} screen",
+]
+EN_ENDINGS = ["", " please", " for me", " now", " in the app", " in Kataho",
+              " when you can", " right away", " on my phone", " from the menu"]
+ROM_ACTIONS = [
+    "{a} khol", "{a} kholdeu", "{a} dekhau", "{a} ma jau", "{a} ma lagideu",
+    "malai {a} ma laijau", "malai {a} dekhaideu", "{a} herna paryo",
+    "{a} kholnus", "{a} kholdinus", "{a} ko page khol", "{a} tira lagideu",
+    "{a} kaha cha", "{a} chahiyo", "ma {a} herna chahanchu", "{a} ma janu cha",
+    "kripaya {a} kholdinus", "ekchin {a} khol", "{a} wala screen khol", "{a} khojideu",
+]
+ROM_ENDINGS = ["", " na", " hai", " please", " malai", " ekchin", " aba", " dinus", " ta", " hola"]
+NE_ACTIONS = [
+    "{a} खोल", "{a} खोलिदेउ", "{a} देखाऊ", "{a} मा जाऊ", "{a} मा लैजाऊ",
+    "मलाई {a} मा लैजानुस्", "मलाई {a} देखाइदेउ", "{a} हेर्नु छ", "{a} खोल्नुस्",
+    "{a} खोलिदिनुस्", "{a} को पेज खोल", "कृपया {a} खोलिदिनुस्", "{a} कहाँ छ",
+    "{a} चाहियो", "म {a} हेर्न चाहन्छु", "{a} मा जानु छ", "{a} खोजिदिनुस्",
+]
+NE_ENDINGS = ["", " कृपया", " न", " है", " अब", " दिनुस्", " त", " खोल्नुस्"]
+
 pool = []
 for r in routes:
     for a in r["aliases"]:
         if re.search(r"[ऀ-ॿ]", a):
+            # Devanagari aliases are already covered by the dedicated Nepali
+            # templates below; mixing scripts makes poor speech-training data.
             continue
-        pool += [(t.format(a=a), "en", r["route"]) for t in EXTRA_EN]
-        pool += [(t.format(a=a), "rom", r["route"]) for t in EXTRA_ROM]
+        pool += [(action.format(a=a) + ending, "en", r["route"])
+                 for action in EN_ACTIONS for ending in EN_ENDINGS]
+        pool += [(action.format(a=a) + ending, "rom", r["route"])
+                 for action in ROM_ACTIONS for ending in ROM_ENDINGS]
+        pool += [(action.format(a=a) + ending, "ne", r["route"])
+                 for action in NE_ACTIONS for ending in NE_ENDINGS]
 rng.shuffle(pool)
 for q, l, rt in pool:
     if len(rows) >= TARGET:
         break
     add(q, l, "navigation", "navigate", rt, nav_reply(rt), nav_action(rt))
+
+if len(rows) < TARGET:
+    raise RuntimeError(f"Generator produced only {len(rows):,} unique rows; need {TARGET:,}")
 
 rng.shuffle(rows)
 for i, r in enumerate(rows, 1):

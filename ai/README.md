@@ -1,10 +1,11 @@
-# Kataho assistant training questions (2000)
+# Kataho assistant training questions (100,000)
 
 Files
-- `kataho_questions_2000.jsonl` / `.csv`: one row per question. Fields: id, question, lang (en / rom = romanized Nepali / ne = Devanagari / mixed), category, intent, target (route name, Kataho code or search value), response (bot reply), action (JSON the app should run).
-- `kataho_chat_2000.jsonl`: the same rows in chat fine-tuning format (system / user / assistant). The action is added as `<action>{...}</action>`.
+- `kataho_questions.jsonl` / `.csv`: 100,000 rows, one per question. Fields: id, question, lang (en / rom = romanized Nepali / ne = Devanagari / mixed), category, intent, target (route name, Kataho code or search value), response (bot reply), action (JSON the app should run).
+- `kataho_chat.jsonl`: the same 100,000 rows in chat fine-tuning format (system / user / assistant). The action is added as `<action>{...}</action>`.
+- `kataho_ai_knowledge_dataset.json`: supplementary website knowledge for RAG and fact lookup. It is kept separate from the app-command training rows because it uses `instruction` / `input` / `output` records and has only 11 QA examples.
 - `gen.py` + `faq.py`: the generator. Rerun with:
-  `python3 gen.py . ../kataho/assets/voice_assistant/voice_routes.json .`
+  `python3 gen.py . /home/flutter-dev/Desktop/kataho/assets/voice_assistant/voice_routes.json .`
 
 Sources
 - Navigation phrases and replies: `assets/voice_assistant/voice_routes.json` (29 screens, aliases, reply_ne).
