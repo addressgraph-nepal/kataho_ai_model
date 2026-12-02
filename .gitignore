@@ -1,0 +1,16 @@
+# Python virtual environments and generated files
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+
+# Local environment/configuration
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.idea/
+.DS_Store
