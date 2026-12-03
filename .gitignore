@@ -15,5 +15,8 @@ __pycache__/
 .idea/
 .DS_Store
 
-# Training outputs (LoRA adapters, metrics)
+# Training results (models are big; copy outputs/3c-kataho/best by hand)
 outputs/
+# Full-size teacher model: rebuilt automatically by step 3 from Hugging Face
+models/kataho-teacher/
+# models/kataho-base (the compressed model) and data/built ARE in git

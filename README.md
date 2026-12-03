@@ -1,69 +1,125 @@
-# Kataho assistant training questions (100,000)
+# Kataho assistant model
 
-Files
-- `kataho_questions.jsonl` / `.csv`: 100,000 rows, one per question. Fields: id, question, lang (en / rom = romanized Nepali / ne = Devanagari / mixed), category, intent, target (route name, Kataho code or search value), response (bot reply), action (JSON the app should run).
-- `kataho_chat.jsonl`: the same 100,000 rows in chat fine-tuning format (system / user / assistant). The action is added as `<action>{...}</action>`.
-- `kataho_ai_knowledge_dataset.json`: supplementary website knowledge for RAG and fact lookup. It is kept separate from the app-command training rows because it uses `instruction` / `input` / `output` records and has only 11 QA examples.
-- `gen.py` + `faq.py` + `faq_rental.py`: the generator. Rerun with:
-  `python3 gen.py . /home/flutter-dev/Desktop/kataho/assets/voice_assistant/voice_routes.json .`
+A small chatbot that knows Kataho and runs inside the Kataho app (GGUF, under
+50 MB). **English only for now**; Nepali comes later.
 
-Sources
-- Navigation phrases and replies: `assets/voice_assistant/voice_routes.json` (29 screens, aliases, reply_ne).
-- Kataho code replies: `voice_assistant/chat_cubit.dart`.
-- FAQ answers: paraphrased from `lib/l10n/app_en.arb` help texts (search guide, plate, SOS, CSA, Public Eye, referral, ...).
+It can:
+- answer questions about Kataho: the company, Kataho codes, plates, tags, SOS,
+  Community Siren, Citizen's Eye, rentals, the developer API and pricing
+- open the app's 29 screens, show a Kataho code on the map, run a search
+- greet, thank, keep a short conversation, and say "I don't know" or "I can only
+  help with Kataho" instead of making things up
 
-Small on-device model (under 50 MB)
-The app's current model, SmolLM2-135M-Instruct Q4_K_M, is about 105 MB. This repo shrinks SmolLM2 and re-trains it on the Kataho data.
+It cannot answer general questions like ChatGPT: it is a small (64M-parameter)
+model built for Kataho.
 
-| Step | Script | Where | Result |
-|---|---|---|---|
-| 1. Trim vocabulary 49,152 -> 8,966 pieces | `trim_vocab.py` | done, in `models/smollm2-trimmed` | 111.4M parameters |
-| 2. Drop layers 30 -> 14 | `prune_layers.py` | done, in `models/smollm2-pruned` | 54.7M parameters |
-| 3. Train (teacher, then student) | `train.py` | GPU PC | `outputs/.../best` |
-| 4. Convert to GGUF | `export.py` | any PC with llama.cpp built | `outputs/gguf/*.gguf` |
-| 5. Score | `evaluate.py` | any PC | accuracy per intent and language |
+## Files
 
-Measured GGUF sizes of the pruned model: Q8_0 58.5 MB, Q5_0 39.9 MB, Q4_K_M 40.0 MB, Q4_0 33.7 MB. Training does not change the size.
+| File | What it is |
+|---|---|
+| `data/knowledge.yaml` | **What the bot knows.** One answer per fact, 5+ ways to ask. Edit this to teach it more. |
+| `data/app_screens.yaml` | Screens it can open, with ways to ask. |
+| `data/conversation.yaml` | Greetings, thanks, identity, "I don't know", out of scope. |
+| `data/sources/website_knowledge.json` | Facts collected from kataho.app (source for knowledge.yaml). |
+| `data/built/` | Training / validation / test rows made by step 2. In git. |
+| `models/kataho-base/` | **The compressed starting model.** In git, so everyone trains from the same one. |
+| `steps/` | `step1` ... `step5`, the steps below. `steps/kataho_common.py` is shared code. |
+| `outputs/` | Training results. Not in git. |
 
-`kataho_data.py` holds the shared data split: rows are grouped by command (intent + target) and 5% of each group goes to validation and 5% to test, so test rows are never trained on. 98% of rows are navigation, so training keeps at most 800 rows per command (`--cap-per-target`).
+## The steps, one at a time
 
-GPU PC setup
+Do one step, run its check, and go on only when the check passes.
+Steps 1, 2 and 5 run on any PC. Step 3 needs the GPU PC.
+
+### Setup (once per PC)
 ```
+git pull
 python3 -m venv .venv
-.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cu126
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cu126   # GPU PC
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu     # other PCs
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -c "import torch; print(torch.cuda.is_available())"   # must print True
+.venv/bin/python -c "import torch; print(torch.cuda.is_available())"   # GPU PC: must print True
 ```
 
-Training (GPU PC)
-```
-# a) Teacher: the trimmed 30-layer model, fine-tuned on Kataho
-.venv/bin/python train.py --model models/smollm2-trimmed --output-dir outputs/teacher --learning-rate 1e-4 --epochs 2
+### Step 1: the compressed model (already done)
+`models/kataho-base` is in git. It is SmolLM2-135M-Instruct (Apache-2.0) cut
+down to 16 of its 30 layers and 12,770 word pieces: 64M parameters, 47.7 MB as Q4_K_M GGUF. Do **not** redo this step; just `git pull`. Only re-run it to
+change the size:
+`.venv/bin/python steps/step1_make_base_model.py --keep-layers 18 --force`, then push.
 
-# b) Student: the 14-layer model, learning from the data and from the teacher
-.venv/bin/python train.py --model models/smollm2-pruned --output-dir outputs/student --teacher outputs/teacher/best --epochs 4
+### Step 2: build and check the data (seconds)
 ```
-- Step a) is optional; without `--teacher`, step b) learns from the data only.
-- Interrupted? Re-run the same command with `--resume`.
-- Each run keeps the lowest-validation-loss model in `OUTPUT/best` and writes `training_metrics.json`.
-- Quick check first: add `--max-train-samples 64 --max-steps 4`.
-- Bring `outputs/student/best` back to this PC (USB, scp, or copy it into `models/` and push: files are saved in parts under 45 MB).
-
-Export and score (this PC)
+.venv/bin/python steps/step2_make_data.py
 ```
-cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DLLAMA_CURL=OFF   # once
-cmake --build llama.cpp/build -j --target llama-quantize llama-completion          # once
-.venv/bin/python export.py --model outputs/student/best --name kataho
-.venv/bin/python evaluate.py --gguf outputs/gguf/kataho-Q4_K_M.gguf --report outputs/eval-q4km.json
-.venv/bin/python evaluate.py --model outputs/student/best        # same test, before rounding
+**Check:** it ends with `Written to .../data/built`. If it prints ERRORS, fix
+the YAML files and run it again. After any change to `data/*.yaml`: run step 2,
+commit `data/` and push, then train again from step 3c.
+
+### Step 3a: repair the English (GPU, the longest step)
+Cutting layers out damaged the model. Here it reads English text and copies the
+full-size model ("teacher", built automatically the first time).
 ```
-Pick the smallest GGUF whose score stays close to the unrounded model. The app then needs the new file hosted and `model_download_service.dart` (repo, file name) updated; use temperature 0 for commands.
+.venv/bin/python steps/step3_train.py --stage repair --smoke   # 1-minute test of the setup; then delete outputs/3a-repair
+.venv/bin/python steps/step3_train.py --stage repair
+```
+**Check while it runs:** `validation loss: english_chat` goes down. It starts
+around 5; lower is better. It should fall fast at first, then slowly.
+**Check after:** `.venv/bin/python steps/step4_test.py --model outputs/3a-repair/best`
+prints real English sentences (they may not be perfect answers yet).
 
-Trade-offs
-- Words that are neither in the data nor among the ~8,000 most common pieces can come out misspelled (e.g. "Kathmandu" in English). Add such words to the data, or trim with a larger `--keep-top`.
-- Test rows come from the same generator as training rows, so scores are optimistic. Also test with questions written by real users.
+### Step 3b: teach it to chat (GPU)
+```
+.venv/bin/python steps/step3_train.py --stage chat
+```
+**Check after:** `.venv/bin/python steps/step4_test.py --model outputs/3b-chat/best`
+gives sensible answers to simple questions ("What is the capital of France?").
 
-Known limits
-- The Kataho code words in the generated codes (Sundar, Basti, Pragati...) are format examples. Only Laksha/Lakshya/Niwas/Album/Angle and अखण्ड/अगुवा come from the app, so most generated codes will not resolve to a real place.
-- CSA and Rental have no voice route, so their FAQ rows point to `tab:menu`.
-- Answers are short and factual. Review the Nepali text before training.
+### Step 3c: teach it Kataho (GPU, short)
+```
+.venv/bin/python steps/step3_train.py --stage kataho
+```
+**Check after:** `.venv/bin/python steps/step4_test.py --model outputs/3c-kataho/best --kataho`
+- ALL at least 80%, and screens, codes and searches at least 95%
+- the short conversation at the end makes sense
+- try your own questions: `steps/step4_test.py --model outputs/3c-kataho/best --ask`
+
+### Step 4: testing
+`steps/step4_test.py` is the check for every step above. Its Kataho questions are
+never trained on (step 2 keeps them aside), so a good score means the model
+understood the facts, not just memorised sentences.
+
+### Step 5: export for the app
+Copy `outputs/3c-kataho/best` to the PC with llama.cpp built (see `steps/step5_export.py --help`), then:
+```
+.venv/bin/python steps/step5_export.py --model outputs/3c-kataho/best
+.venv/bin/python steps/step4_test.py --gguf outputs/gguf/kataho-Q4_K_M.gguf --kataho
+```
+**Check:** the GGUF score is close to step 3c's. Use the smallest file that is.
+
+## Use it in the app (`Kataho_mobile`)
+The app must call the model the way it was trained. Today it downloads the stock
+SmolLM2 and uses other settings. Change `local_llm_service.dart` and
+`model_download_service.dart` to:
+
+| Setting | Value |
+|---|---|
+| Model file | your `kataho-Q4_K_M.gguf` (hosted by you; new SHA-256 and size) |
+| System prompt | exactly `You are the Kataho assistant. Answer questions about Kataho and open screens in the Kataho app. Reply in English.` |
+| Temperature | 0 |
+| Repeat penalty | 1.0 (off) |
+| History | keep it (the model is trained on multi-turn chats); clear it with the existing reset |
+| `<action>{...}</action>` | remove from the shown text and run it: `navigate` (route), `navigate_kataho_code` (code on map), `search` (query_type, query) |
+
+## If a stage fails
+- **Loss does not go down, or shows `nan`:** lower the learning rate (for example `--learning-rate 2e-4` in 3a) and start the stage again (delete its `outputs/` folder).
+- **GPU out of memory:** `--batch-size 8 --gradient-accumulation-steps 4` (same total batch).
+- **3a/3b answers are nonsense:** do not continue. Run 3a longer (`--tokens 400e6`).
+- **3c: one kind of question fails:** add more ways to ask (and check the answer) in the YAML file, run step 2, then 3c again.
+- **3c: good English is lost:** raise `--general-mix` (for example 0.5).
+- **Interrupted:** run the same command with `--resume`.
+
+## Rules for the data
+- Facts only from the Kataho app or kataho.app; never guess. A question we cannot answer goes in `kataho_unknown` (conversation.yaml).
+- Quality over quantity: one correct answer per fact, written for the user, and every question really answered by it.
+- Commercially usable sources only: SmolLM2 and smol-smoltalk (Apache-2.0), FineWeb-Edu (ODC-By).
+- To confirm with the Kataho team (marked `CONFIRM` in knowledge.yaml): the company name (the app says "Ramlaxman Innovations", the website "Addressgraph Nepal Pvt. Ltd.") and the API prices.

@@ -3,12 +3,12 @@
 #   CPU only:                pip install torch --index-url https://download.pytorch.org/whl/cpu
 # Then: pip install -r requirements.txt
 #
-# transformers and tokenizers are pinned to the versions the models in
-# models/ were made and checked with.
+# Pinned to the versions models/kataho-base was made and checked with.
 transformers==5.25.0
 tokenizers==0.23.3
 safetensors==0.8.0
-sentencepiece==0.2.3
+huggingface_hub==2.5.0
+pyarrow==26.0.1
+PyYAML==6.0.4
 numpy>=2.2
 gguf>=0.19.0
-peft==0.22.0

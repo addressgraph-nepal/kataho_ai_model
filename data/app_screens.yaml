@@ -1,0 +1,94 @@
+# App screens the assistant can open. English only for now.
+#
+# Each screen: route (what the app opens), name (said in the reply), and at
+# least 6 natural ways to ask. The reply is "Opening <name>." followed by
+# <action>{"type": "navigate", "route": ...}</action>, which the app runs.
+# Step 2 keeps one phrase of each screen out of training, to test with.
+
+- route: tab:map
+  name: the map
+  phrases: [open the map, show me the map, go to the map, take me to the map screen, I want to see the map, back to the main map, open Kataho map]
+- route: tab:menu
+  name: the menu
+  phrases: [open the menu, show the main menu, go to menu, show me all features, take me to the menu, where is the menu, open Kataho features]
+- route: tab:profile
+  name: your profile
+  phrases: [open my profile, show my account, go to my profile, take me to my account page, I want to see my profile, open user profile]
+- route: tab:saved
+  name: Saved Places
+  phrases: [open saved places, show my saved locations, go to my bookmarks, take me to saved places, show my favourite places, open my favourites]
+- route: /search
+  name: Search
+  phrases: [open search, I want to search for a place, take me to search, go to the search screen, let me search an address, open the search page]
+- route: action:qr_scan
+  name: the QR scanner
+  phrases: [open the QR scanner, scan a QR code, I want to scan a plate, start the scanner, scan code, open the camera to scan QR]
+- route: /settings
+  name: Settings
+  phrases: [open settings, take me to settings, go to app settings, I want to change the language, show settings, open the settings page]
+- route: /edit-profile
+  name: Edit Profile
+  phrases: [edit my profile, I want to change my name, update my profile, open edit profile, change my profile picture, take me to edit profile]
+- route: /plate_list_screen
+  name: Kataho Plates
+  phrases: [show my plates, open my Kataho plates, go to plate list, take me to my address plates, open plates, I want to see my house plate]
+- route: /province-plates-map
+  name: the Province Plates Map
+  phrases: [open the province plates map, show plates by province, take me to the province map, go to province plate map, show the province map, open plates map by province]
+- route: /tag_list_screen
+  name: Kataho Tags
+  phrases: [show my tags, open Kataho tags, go to my tag list, take me to tags, I want to see my tags, open the tags screen]
+- route: /tag-scan-screen
+  name: Scanned Tags
+  phrases: [show my tag scan history, open scanned tags, who scanned my tags, go to tag scans, take me to scanned tags, show scanned tag list]
+- route: /tag-store-maps-screen
+  name: the Tag Store Map
+  phrases: [show tag stores near me, open the tag store map, where can I buy tags nearby, take me to the tag shop map, find a tag store near me, open nearby tag stores]
+- route: /list-tag-stores
+  name: the Tag Store List
+  phrases: [show all tag stores, open the tag store list, list tag stores, take me to the list of tag stores, show every tag shop, go to tag store list]
+- route: /kataho-routes
+  name: Kataho Routes
+  phrases: [open Kataho routes, show nearby routes, go to routes, take me to my routes, show my route plans, open routes]
+- route: /create-route
+  name: Create Route
+  phrases: [create a new route, I want to make a route, open create route, add a new route, take me to create route, start a new route plan]
+- route: /sos-numbers
+  name: SOS Numbers
+  phrases: [open SOS numbers, show my emergency contacts, go to SOS, take me to emergency numbers, add an SOS number, open emergency contacts]
+- route: /public-eye
+  name: Public Eye
+  phrases: [open Public Eye, I want to report a problem, take me to Citizen's Eye, report a pothole, go to Public Eye, open complaints]
+- route: /evcs-screen
+  name: EV Charging Stations
+  phrases: [show EV charging stations, open EV stations, find a charging station, take me to electric vehicle chargers, go to EV charging, where can I charge my car]
+- route: /my-subscriptions
+  name: My Subscriptions
+  phrases: [open my subscriptions, show my plans, go to subscriptions, take me to my subscription, renew my plan, show my subscription plans]
+- route: /notification-topics
+  name: Notification Topics
+  phrases: [open notification topics, change my notification settings, go to notification topics, take me to notification settings, choose my notifications, manage notification topics]
+- route: /user-notifications
+  name: Notifications
+  phrases: [show my notifications, open notifications, go to my alerts, take me to notifications, check my notifications, open the notification list]
+- route: /org_main_screen
+  name: Organization
+  phrases: [open organization, go to my organization, take me to the organization screen, switch organization, show my organisation, open org]
+- route: /user-request
+  name: Organization User Request
+  phrases: [open organization user request, I want to become an organization user, request organization access, take me to the org user request, apply for data collector access, go to user request]
+- route: /referrals
+  name: Referrals
+  phrases: [open referrals, show my referral code, invite a friend, go to refer and earn, take me to referrals, I want to refer a friend]
+- route: /referral-user-request
+  name: Referral Request
+  phrases: [open the referral request form, I want to become a referral user, apply for referral, take me to the referral application, go to referral request, open referral form]
+- route: /redeem-cashout
+  name: Redeem or Cash Out
+  phrases: [cash out my earnings, open redeem, withdraw my money, take me to cash out, go to redeem and cash out, I want to withdraw my referral money]
+- route: /video-tutorials
+  name: Video Tutorials
+  phrases: [open video tutorials, show me tutorials, go to help videos, take me to video tutorials, I want to watch a tutorial, open the tutorial videos]
+- route: /bug-report
+  name: Bug Report
+  phrases: [open bug report, I want to report a bug, report an app issue, take me to bug report, go to bug report, report a problem with the app]
