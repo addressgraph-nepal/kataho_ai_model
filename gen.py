@@ -3,7 +3,7 @@ from collections import Counter
 sys.path.insert(0, sys.argv[1])
 from faq import FAQ
 import glob, importlib.util
-for _f in sorted(glob.glob(sys.argv[1] + "/extra/faq_*.py")):
+for _f in sorted(glob.glob(sys.argv[1] + "/faq_*.py")):
     _spec = importlib.util.spec_from_file_location(_f.split("/")[-1][:-3], _f)
     _m = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_m)
     FAQ = FAQ + list(_m.FAQ_EXTRA)

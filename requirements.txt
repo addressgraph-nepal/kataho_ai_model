@@ -1,0 +1,14 @@
+# Install PyTorch first, matching the PC:
+#   GPU (NVIDIA, CUDA 12.x): pip install torch --index-url https://download.pytorch.org/whl/cu126
+#   CPU only:                pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Then: pip install -r requirements.txt
+#
+# transformers and tokenizers are pinned to the versions the models in
+# models/ were made and checked with.
+transformers==5.25.0
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy>=2.2
+gguf>=0.19.0
+peft==0.22.0

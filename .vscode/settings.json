@@ -1,3 +1,10 @@
 {
-    "dart.flutterSdkPath": "/home/flutter-dev/Desktop/kataho/.fvm/versions/stable"
+    "dart.flutterSdkPath": "/home/flutter-dev/Desktop/kataho/.fvm/versions/stable",
+    "editor.formatOnSave": true,
+    "[jsonl]": {
+        "editor.formatOnSave": false
+    },
+    "files.associations": {
+        "*.jsonl": "jsonl"
+    }
 }

@@ -3,10 +3,7 @@
     "title": "Kataho Website Knowledge Dataset",
     "version": "1.0.0",
     "generated_on": "2026-12-02",
-    "language": [
-      "en",
-      "ne"
-    ],
+    "language": ["en", "ne"],
     "primary_domain": "https://kataho.app/",
     "purpose": [
       "Retrieval-augmented generation (RAG)",
@@ -32,10 +29,7 @@
     "country": "Nepal",
     "office_address": "Neel Sarashwoti Marg-699, Lazimpat, Kathmandu-2, Nepal",
     "phone": "+977-1-4516900",
-    "emails": [
-      "info@kataho.app",
-      "info@ramlaxmangroup.com"
-    ],
+    "emails": ["info@kataho.app", "info@ramlaxmangroup.com"],
     "sample_kataho_code_displayed_on_site": "09 लक्ष निवास 0222",
     "mission_summary": "Use technology to solve real social problems, improve how locations are identified and shared, and support communities and public services.",
     "founding_leadership_named_on_site": [
@@ -165,10 +159,7 @@
         "Install it at the property",
         "Visitors scan the QR code or enter the Kataho code to find the location"
       ],
-      "sources": [
-        "https://kataho.app/plate",
-        "https://kataho.app/"
-      ]
+      "sources": ["https://kataho.app/plate", "https://kataho.app/"]
     },
     {
       "id": "kataho_tag",
@@ -274,12 +265,7 @@
         "The emergency type and available information are sent to the local emergency response team",
         "The receiving team can coordinate an appropriate response"
       ],
-      "reporting_inputs": [
-        "Voice",
-        "Text",
-        "Photo",
-        "Location"
-      ],
+      "reporting_inputs": ["Voice", "Text", "Photo", "Location"],
       "incident_categories_and_use_cases": [
         "Road accidents",
         "Infrastructure damage",
@@ -409,10 +395,7 @@
         "Lost-item recovery",
         "Visitor access"
       ],
-      "kataho_solutions": [
-        "Smart Address Plate",
-        "Kataho Tag"
-      ],
+      "kataho_solutions": ["Smart Address Plate", "Kataho Tag"],
       "source": "https://kataho.app/plate"
     },
     {
@@ -422,9 +405,7 @@
         "KYC address verification",
         "Reusable location reference"
       ],
-      "kataho_solutions": [
-        "Kataho code and address verification"
-      ],
+      "kataho_solutions": ["Kataho code and address verification"],
       "source": "https://kataho.app/plate"
     },
     {
@@ -433,10 +414,7 @@
         "Precise pickup and drop-off locations",
         "Reduced ambiguity in directions"
       ],
-      "kataho_solutions": [
-        "Kataho Digital Addressing",
-        "Location APIs"
-      ],
+      "kataho_solutions": ["Kataho Digital Addressing", "Location APIs"],
       "source": "https://kataho.app/plate_addressing_usecases"
     },
     {
@@ -455,12 +433,8 @@
     },
     {
       "sector": "Telecommunications and ISPs",
-      "needs": [
-        "Reliable customer and infrastructure location references"
-      ],
-      "kataho_solutions": [
-        "Digital addressing and geospatial APIs"
-      ],
+      "needs": ["Reliable customer and infrastructure location references"],
+      "kataho_solutions": ["Digital addressing and geospatial APIs"],
       "source": "https://kataho.app/plate_addressing_usecases"
     },
     {
@@ -484,11 +458,7 @@
         "Coordinate response",
         "Identify exact locations"
       ],
-      "kataho_solutions": [
-        "ERC",
-        "Community Siren",
-        "Digital addressing"
-      ],
+      "kataho_solutions": ["ERC", "Community Siren", "Digital addressing"],
       "source": "https://kataho.app/erc_usecases"
     },
     {
@@ -515,10 +485,7 @@
         "Site navigation",
         "Downstream emergency warnings"
       ],
-      "kataho_solutions": [
-        "Community Siren use cases",
-        "Digital addressing"
-      ],
+      "kataho_solutions": ["Community Siren use cases", "Digital addressing"],
       "source": "https://kataho.app/community_siren_usecases"
     },
     {
@@ -570,28 +537,16 @@
         "name": "Latitude/longitude to Kataho code",
         "method": "GET",
         "path": "/api/developers/convert/latlong-to-katahocode",
-        "parameters": [
-          "latitude",
-          "longitude",
-          "access_token"
-        ],
-        "output": [
-          "data.kataho_code"
-        ],
+        "parameters": ["latitude", "longitude", "access_token"],
+        "output": ["data.kataho_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Kataho code to latitude/longitude",
         "method": "GET",
         "path": "/api/developers/convert/katahocode-to-latlong",
-        "parameters": [
-          "kataho_code",
-          "access_token"
-        ],
-        "output": [
-          "data.latitude",
-          "data.longitude"
-        ],
+        "parameters": ["kataho_code", "access_token"],
+        "output": ["data.latitude", "data.longitude"],
         "notes": "URL-encode Devanagari characters in the code.",
         "source": "https://kataho.app/developer-apis"
       },
@@ -599,134 +554,80 @@
         "name": "Kataho code to KID",
         "method": "GET",
         "path": "/api/developers/convert/katahocode-to-kid",
-        "parameters": [
-          "kataho_code",
-          "access_token"
-        ],
-        "output": [
-          "data.kid"
-        ],
+        "parameters": ["kataho_code", "access_token"],
+        "output": ["data.kid"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Latitude/longitude to KID",
         "method": "GET",
         "path": "/api/developers/convert/latlong-to-kid",
-        "parameters": [
-          "latitude",
-          "longitude",
-          "access_token"
-        ],
-        "output": [
-          "data.kid"
-        ],
+        "parameters": ["latitude", "longitude", "access_token"],
+        "output": ["data.kid"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Kataho code to Plus Code",
         "method": "GET",
         "path": "/api/developers/convert/katahocode-to-pluscode",
-        "parameters": [
-          "kataho_code",
-          "access_token"
-        ],
-        "output": [
-          "data.plus_code"
-        ],
+        "parameters": ["kataho_code", "access_token"],
+        "output": ["data.plus_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Plus Code to Kataho code",
         "method": "GET",
         "path": "/api/developers/convert/pluscode-to-katahocode",
-        "parameters": [
-          "plus_code",
-          "access_token"
-        ],
-        "output": [
-          "data.kataho_code"
-        ],
+        "parameters": ["plus_code", "access_token"],
+        "output": ["data.kataho_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Latitude/longitude to Plus Code",
         "method": "GET",
         "path": "/api/developers/convert/latlong-to-pluscode",
-        "parameters": [
-          "latitude",
-          "longitude",
-          "access_token"
-        ],
-        "output": [
-          "data.plus_code"
-        ],
+        "parameters": ["latitude", "longitude", "access_token"],
+        "output": ["data.plus_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Plus Code to latitude/longitude",
         "method": "GET",
         "path": "/api/developers/convert/pluscode-to-latlong",
-        "parameters": [
-          "plus_code",
-          "access_token"
-        ],
-        "output": [
-          "data.latitude",
-          "data.longitude"
-        ],
+        "parameters": ["plus_code", "access_token"],
+        "output": ["data.latitude", "data.longitude"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "Plus Code to KID",
         "method": "GET",
         "path": "/api/developers/convert/pluscode-to-kid",
-        "parameters": [
-          "plus_code",
-          "access_token"
-        ],
-        "output": [
-          "data.kid"
-        ],
+        "parameters": ["plus_code", "access_token"],
+        "output": ["data.kid"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "KID to Plus Code",
         "method": "GET",
         "path": "/api/developers/convert/kid-to-pluscode",
-        "parameters": [
-          "kid",
-          "access_token"
-        ],
-        "output": [
-          "data.plus_code"
-        ],
+        "parameters": ["kid", "access_token"],
+        "output": ["data.plus_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "KID to Kataho code",
         "method": "GET",
         "path": "/api/developers/convert/kid-to-katahocode",
-        "parameters": [
-          "kid",
-          "access_token"
-        ],
-        "output": [
-          "data.kataho_code"
-        ],
+        "parameters": ["kid", "access_token"],
+        "output": ["data.kataho_code"],
         "source": "https://kataho.app/developer-apis"
       },
       {
         "name": "KID to latitude/longitude",
         "method": "GET",
         "path": "/api/developers/convert/kid-to-latlong",
-        "parameters": [
-          "kid",
-          "access_token"
-        ],
-        "output": [
-          "data.latitude",
-          "data.longitude"
-        ],
+        "parameters": ["kid", "access_token"],
+        "output": ["data.latitude", "data.longitude"],
         "source": "https://kataho.app/developer-apis"
       }
     ],
